@@ -1,0 +1,37 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Environment files
+.env
+venv/
+.venv/
+
+# Service account credentials
+*service-account*.json
+*gcp-key*.json
+*.sa.json
+secrets/*.json
+
+# Runtime-generated data (kept out of git)
+data/raw/**
+!data/raw/.gitkeep
+!data/raw/**/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+!data/processed/**/.gitkeep
+vectorstore/**
+!vectorstore/.gitkeep
+!vectorstore/**/.gitkeep
+
+# Evaluation outputs
+eval/results/**
+!eval/results/.gitkeep
+!eval/results/**/.gitkeep
+
+# Sample run outputs
+examples/outputs/**
+!examples/outputs/.gitkeep
+!examples/outputs/**/.gitkeep

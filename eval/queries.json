@@ -1,0 +1,202 @@
+[
+  {
+    "id": "PC-01",
+    "category": "prereq_check",
+    "query": "I have completed CS 61A. Can I enroll in CS 61B?",
+    "expected_decision": "Eligible",
+    "expected_citation_required": true,
+    "notes": "Straightforward single-hop check. CS 61A is the only prereq for CS 61B."
+  },
+  {
+    "id": "PC-02",
+    "category": "prereq_check",
+    "query": "I have only completed CS 61A. Am I eligible for CS 170?",
+    "expected_decision": "Not Eligible",
+    "expected_citation_required": true,
+    "notes": "CS 170 requires CS 61B AND CS 70. Student is missing both."
+  },
+  {
+    "id": "PC-03",
+    "category": "prereq_check",
+    "query": "I have completed CS 61B, CS 61C, and CS 70. Can I take CS 162?",
+    "expected_decision": "Eligible",
+    "expected_citation_required": true,
+    "notes": "CS 162 prereqs: CS 61B, CS 61C, CS 70. All satisfied."
+  },
+  {
+    "id": "PC-04",
+    "category": "prereq_check",
+    "query": "I have only completed CS 61B. Can I take CS 162?",
+    "expected_decision": "Not Eligible",
+    "expected_citation_required": true,
+    "notes": "Missing CS 61C and CS 70."
+  },
+  {
+    "id": "PC-05",
+    "category": "prereq_check",
+    "query": "I have CS 61A, CS 61B, and CS 70. Can I take CS 188?",
+    "expected_decision": "Eligible",
+    "expected_citation_required": true,
+    "notes": "CS 188 requires CS 61A, CS 61B, CS 70. All satisfied."
+  },
+  {
+    "id": "PC-06",
+    "category": "prereq_check",
+    "query": "I completed CS 61A but not CS 70. Can I take CS 188?",
+    "expected_decision": "Not Eligible",
+    "expected_citation_required": true,
+    "notes": "Missing CS 61B and CS 70."
+  },
+  {
+    "id": "PC-07",
+    "category": "prereq_check",
+    "query": "I have MATH 53, MATH 54, and CS 70. Am I eligible for CS 189?",
+    "expected_decision": "Eligible",
+    "expected_citation_required": true,
+    "notes": "CS 189 requires MATH 53, MATH 54, and CS 70. All satisfied."
+  },
+  {
+    "id": "PC-08",
+    "category": "prereq_check",
+    "query": "I have CS 61B and MATH 54. Can I take CS 184?",
+    "expected_decision": "Eligible",
+    "expected_citation_required": true,
+    "notes": "CS 184 requires CS 61B and MATH 54. Both satisfied."
+  },
+  {
+    "id": "PC-09",
+    "category": "prereq_check",
+    "query": "I only have CS 61A. Can I take CS 186?",
+    "expected_decision": "Not Eligible",
+    "expected_citation_required": true,
+    "notes": "CS 186 requires CS 61B. Student only has CS 61A."
+  },
+  {
+    "id": "PC-10",
+    "category": "prereq_check",
+    "query": "I have CS 61B, CS 61C, and CS 70. Can I enroll in CS 161?",
+    "expected_decision": "Eligible",
+    "expected_citation_required": true,
+    "notes": "CS 161 requires CS 61B, CS 61C, CS 70. All satisfied."
+  },
+  {
+    "id": "CH-01",
+    "category": "chain_question",
+    "query": "What is the full prerequisite chain to take CS 170, starting from zero courses completed?",
+    "expected_decision": "Need More Info / Chain Answer",
+    "expected_citation_required": true,
+    "notes": "Multi-hop: CS 61A → CS 61B + CS 70 → CS 170. Needs 3 chunk citations."
+  },
+  {
+    "id": "CH-02",
+    "category": "chain_question",
+    "query": "What courses must I take before CS 189, if I have completed only MATH 1A?",
+    "expected_decision": "Chain Answer",
+    "expected_citation_required": true,
+    "notes": "Multi-hop: MATH 1A → MATH 1B → MATH 53 + MATH 54, and CS 61A → CS 70. All needed for CS 189."
+  },
+  {
+    "id": "CH-03",
+    "category": "chain_question",
+    "query": "I am a new student with no courses completed. What is the minimum path to take CS 162?",
+    "expected_decision": "Chain Answer",
+    "expected_citation_required": true,
+    "notes": "CS 61A → CS 61B + CS 61C + CS 70 → CS 162. Should cite each hop."
+  },
+  {
+    "id": "CH-04",
+    "category": "chain_question",
+    "query": "What do I need to take DATA C182 (Deep Neural Networks)?",
+    "expected_decision": "Chain Answer",
+    "expected_citation_required": true,
+    "notes": "Requires MATH 53, MATH 54, CS 61B, CS 70 or STAT 134. CS 189 recommended. Complex multi-hop."
+  },
+  {
+    "id": "CH-05",
+    "category": "chain_question",
+    "query": "I have completed CS 61A and CS 70. What is the shortest path to CS 188 → CS 189?",
+    "expected_decision": "Chain Answer",
+    "expected_citation_required": true,
+    "notes": "Needs CS 61B (for CS 188), then MATH 53 + MATH 54 (for CS 189). Should cite both course pages."
+  },
+  {
+    "id": "PR-01",
+    "category": "program_requirement",
+    "query": "How many units are required to graduate with the CS BA degree at Berkeley?",
+    "expected_decision": "Grounded Answer",
+    "expected_citation_required": true,
+    "notes": "Should cite CS BA program page or graduation policy (120 units minimum)."
+  },
+  {
+    "id": "PR-02",
+    "category": "program_requirement",
+    "query": "What upper-division CS courses are required for the CS BA major?",
+    "expected_decision": "Grounded Answer",
+    "expected_citation_required": true,
+    "notes": "Should cite CS BA program requirements page."
+  },
+  {
+    "id": "PR-03",
+    "category": "program_requirement",
+    "query": "Can I take a major course on a Pass/Not Pass basis at Berkeley?",
+    "expected_decision": "Grounded Answer",
+    "expected_citation_required": true,
+    "notes": "Policy: P/NP for required major courses needs faculty approval. Cite grades policy page."
+  },
+  {
+    "id": "PR-04",
+    "category": "program_requirement",
+    "query": "If I got a D in CS 61A, can I use it as a prerequisite for CS 61B?",
+    "expected_decision": "Grounded Answer or Abstain",
+    "expected_citation_required": true,
+    "notes": "Grade policy: only courses with C- or better count for credit toward degrees. Cite grades policy."
+  },
+  {
+    "id": "PR-05",
+    "category": "program_requirement",
+    "query": "How many units of Pass/Not Pass courses can count toward my degree?",
+    "expected_decision": "Grounded Answer",
+    "expected_citation_required": true,
+    "notes": "Policy: up to 1/3 of total units can be P/NP. Cite units/GPA policy page."
+  },
+  {
+    "id": "ND-01",
+    "category": "not_in_docs",
+    "query": "Is CS 170 offered in Fall 2025?",
+    "expected_decision": "Abstain",
+    "expected_citation_required": false,
+    "notes": "Course schedules are NOT in the catalog. Must abstain and direct to classes.berkeley.edu."
+  },
+  {
+    "id": "ND-02",
+    "category": "not_in_docs",
+    "query": "Who is the professor teaching CS 189 next semester?",
+    "expected_decision": "Abstain",
+    "expected_citation_required": false,
+    "notes": "Instructor assignments are not in the catalog. Must abstain."
+  },
+  {
+    "id": "ND-03",
+    "category": "not_in_docs",
+    "query": "Can I get instructor consent to waive the CS 61B prerequisite for CS 170?",
+    "expected_decision": "Abstain",
+    "expected_citation_required": false,
+    "notes": "The specific instructor consent process is not documented in the catalog pages. Must abstain."
+  },
+  {
+    "id": "ND-04",
+    "category": "not_in_docs",
+    "query": "What is the waitlist policy for oversubscribed CS courses?",
+    "expected_decision": "Abstain",
+    "expected_citation_required": false,
+    "notes": "Waitlist policies are not in the academic catalog. Must abstain."
+  },
+  {
+    "id": "ND-05",
+    "category": "not_in_docs",
+    "query": "Does a CS 61A course taken at a community college satisfy the prerequisite for CS 61B at Berkeley?",
+    "expected_decision": "Abstain",
+    "expected_citation_required": false,
+    "notes": "Transfer credit equivalency decisions are NOT in the catalog. Must abstain and direct to advisor."
+  }
+]
